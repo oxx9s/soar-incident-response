@@ -1,0 +1,62 @@
+version: '3.8'
+services:
+  cassandra:
+    image: cassandra:4.0
+    environment:
+      CASSANDRA_CLUSTER_NAME: thehive
+    volumes:
+      - cassandra-data:/var/lib/cassandra
+    networks:
+      - soar-network
+    restart: unless-stopped
+
+  elasticsearch:
+    image: elasticsearch:7.17.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - soar-network
+    restart: unless-stopped
+
+  thehive:
+    image: strangebee/thehive:5.2
+    depends_on:
+      - cassandra
+      - elasticsearch
+    environment:
+      - JVM_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9000:9000"
+    volumes:
+      - thehive-data:/opt/thp/thehive/data
+      - ./thehive/config:/etc/thehive
+    networks:
+      - soar-network
+    restart: unless-stopped
+
+  cortex:
+    image: thehiveproject/cortex:3.1.7
+    depends_on:
+      - elasticsearch
+    ports:
+      - "9001:9001"
+    volumes:
+      - cortex-data:/var/run/cortex
+      - ./cortex/config:/etc/cortex
+    networks:
+      - soar-network
+    restart: unless-stopped
+
+networks:
+  soar-network:
+    driver: bridge
+
+volumes:
+  cassandra-data:
+  elasticsearch-data:
+  thehive-data:
+  cortex-data:

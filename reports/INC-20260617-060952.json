@@ -1,0 +1,41 @@
+{
+    "incident_id": "INC-20260617-060952",
+    "type": "SSH Brute Force Attack",
+    "severity": "CRITICAL",
+    "threat_score": 97,
+    "timestamp": "2026-06-17 06:09:52.803408",
+    "attacker_ip": "192.168.1.100",
+    "failed_attempts": 25,
+    "threat_intelligence": {
+        "abuseipdb": {
+            "abuse_confidence_score": 95,
+            "country": "RU",
+            "total_reports": 342,
+            "isp": "Suspicious ISP LLC",
+            "last_reported": "2026-06-17 06:09:52.802452"
+        },
+        "virustotal": {
+            "malicious_detections": 12,
+            "suspicious_detections": 3,
+            "total_engines": 90,
+            "reputation_score": -85
+        }
+    },
+    "mitre": {
+        "tactic": "Credential Access",
+        "technique": "T1110 - Brute Force",
+        "subtechnique": "T1110.001 - Password Guessing",
+        "reference": "https://attack.mitre.org/techniques/T1110/001/"
+    },
+    "response_actions": {
+        "ip_blocked": true,
+        "notifications_sent": {
+            "email": false,
+            "slack": false
+        }
+    },
+    "action_taken": "IP Blocked via iptables + Notifications Sent",
+    "status": "RESOLVED",
+    "analyst": "Mohammed Hamood Nasr",
+    "playbook_version": "2.0"
+}

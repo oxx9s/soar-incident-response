@@ -1,0 +1,48 @@
+2026-06-17 06:08:03,901 [INFO] ============================================================
+2026-06-17 06:08:03,901 [INFO] BRUTE FORCE RESPONSE PLAYBOOK INITIATED
+2026-06-17 06:08:03,901 [INFO] Target IP: 192.168.1.100 | Failed Attempts: 25
+2026-06-17 06:08:03,901 [INFO] ============================================================
+2026-06-17 06:08:03,901 [INFO] [STEP 1/6] Checking AbuseIPDB reputation...
+2026-06-17 06:08:03,901 [INFO] Checking AbuseIPDB for IP: 192.168.1.100
+2026-06-17 06:08:03,901 [WARNING] AbuseIPDB API key not configured - using simulated data
+2026-06-17 06:08:03,901 [INFO] AbuseIPDB Score: 95%
+2026-06-17 06:08:03,901 [INFO] [STEP 2/6] Checking VirusTotal threat intelligence...
+2026-06-17 06:08:03,901 [INFO] Checking VirusTotal for IP: 192.168.1.100
+2026-06-17 06:08:03,901 [WARNING] VirusTotal API key not configured - using simulated data
+2026-06-17 06:08:03,902 [INFO] VirusTotal Detections: 12
+2026-06-17 06:08:03,902 [INFO] [STEP 3/6] Calculating threat score...
+2026-06-17 06:08:03,902 [INFO] Threat Score: 97/100 — CRITICAL 🔴
+2026-06-17 06:08:03,902 [INFO] [STEP 4/6] Evaluating auto-block decision...
+2026-06-17 06:08:03,902 [INFO] Score 95% exceeds threshold 80% - blocking IP
+2026-06-17 06:08:03,902 [INFO] Attempting to block IP: 192.168.1.100
+2026-06-17 06:08:03,934 [INFO] Successfully blocked IP: 192.168.1.100
+2026-06-17 06:08:03,934 [INFO] [STEP 5/6] Generating incident report...
+2026-06-17 06:08:03,934 [INFO] Incident report saved: reports/INC-20260617-060803.json
+2026-06-17 06:08:03,934 [INFO] [STEP 6/6] Sending notifications...
+2026-06-17 06:08:03,935 [INFO] Email notifications disabled - skipping
+2026-06-17 06:08:03,935 [INFO] Slack notifications disabled - skipping
+2026-06-17 06:08:03,935 [INFO] Playbook execution completed successfully
+2026-06-17 06:09:52,801 [INFO] ============================================================
+2026-06-17 06:09:52,802 [INFO] BRUTE FORCE RESPONSE PLAYBOOK INITIATED
+2026-06-17 06:09:52,802 [INFO] Target IP: 192.168.1.100 | Failed Attempts: 25
+2026-06-17 06:09:52,802 [INFO] ============================================================
+2026-06-17 06:09:52,802 [INFO] [STEP 1/6] Checking AbuseIPDB reputation...
+2026-06-17 06:09:52,802 [INFO] Checking AbuseIPDB for IP: 192.168.1.100
+2026-06-17 06:09:52,802 [WARNING] AbuseIPDB API key not configured - using simulated data
+2026-06-17 06:09:52,802 [INFO] AbuseIPDB Score: 95%
+2026-06-17 06:09:52,802 [INFO] [STEP 2/6] Checking VirusTotal threat intelligence...
+2026-06-17 06:09:52,802 [INFO] Checking VirusTotal for IP: 192.168.1.100
+2026-06-17 06:09:52,802 [WARNING] VirusTotal API key not configured - using simulated data
+2026-06-17 06:09:52,802 [INFO] VirusTotal Detections: 12
+2026-06-17 06:09:52,802 [INFO] [STEP 3/6] Calculating threat score...
+2026-06-17 06:09:52,802 [INFO] Threat Score: 97/100 — CRITICAL 🔴
+2026-06-17 06:09:52,802 [INFO] [STEP 4/6] Evaluating auto-block decision...
+2026-06-17 06:09:52,803 [INFO] Score 95% exceeds threshold 80% - blocking IP
+2026-06-17 06:09:52,803 [INFO] Attempting to block IP: 192.168.1.100
+2026-06-17 06:09:52,803 [WARNING] IP 192.168.1.100 is already blocked
+2026-06-17 06:09:52,803 [INFO] [STEP 5/6] Generating incident report...
+2026-06-17 06:09:52,803 [INFO] Incident report saved: reports/INC-20260617-060952.json
+2026-06-17 06:09:52,803 [INFO] [STEP 6/6] Sending notifications...
+2026-06-17 06:09:52,803 [INFO] Email notifications disabled - skipping
+2026-06-17 06:09:52,803 [INFO] Slack notifications disabled - skipping
+2026-06-17 06:09:52,804 [INFO] Playbook execution completed successfully
